@@ -1,0 +1,82 @@
+name: balkan-nautika
+
+services:
+
+  # ================= KEYCLOAK =================
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+    command: ["start-dev"]
+    restart: unless-stopped
+    environment:
+      # Baza
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://host.docker.internal:5432/keycloak
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+
+      # Admin nalog
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+
+      # HTTP / hostname
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes: #custom login tema 
+      - ./plovila-service/src/main/resources/keycloack-setup/my-theme:/opt/keycloak/themes/my-theme
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ================= BACKEND =================
+  plovila-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: balkan-nautika/plovila-service:local
+    container_name: plovila-service
+    restart: unless-stopped
+    depends_on:
+      - keycloak
+    environment:
+      # Baza na Windows hostu
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/nautika_db
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+
+      # Issuer = ono što piše u tokenu (browser ide na localhost)
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI: http://localhost:8080/realms/nautika-oglasi
+      # Ključevi = vuče ih preko docker mreže
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI: http://keycloak:8080/realms/nautika-oglasi/protocol/openid-connect/certs
+
+      # JPA
+      SPRING_JPA_SHOW_SQL: "false"
+    ports:
+      - "8081:8081"
+    volumes:
+      # Eksterni config (@PropertySource ${user.home}/.plovila)
+      # WINDOWS_PUTANJA : PUTANJA_U_KONTEJNERU : ro (samo čitanje)
+      # user.home u kontejneru = /home/nautika_admin
+      - "C:/Users/krsma/.plovila:/home/nautika_admin/.plovila:ro"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # ================= PGADMIN =================
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    container_name: pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    volumes:
+      # Čuva podešavanja i sačuvane servere i posle brisanja kontejnera
+      - pgadmin-data:/var/lib/pgadmin
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgadmin-data:
