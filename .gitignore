@@ -1,9 +1,14 @@
-../HELP.md
+HELP.md
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 *.orig
+
+### Environment / tajne ###
+.env
+.env.*
+!.env.example
 
 ### STS ###
 .apt_generated
@@ -32,6 +37,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Logs ###
+*.log
+logs/
 
 !.mvn/wrapper
 
