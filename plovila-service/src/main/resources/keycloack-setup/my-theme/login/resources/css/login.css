@@ -1,81 +1,92 @@
+/* =====================================================================
+   NAUTIKA BALKAN — KEYCLOAK LOGIN THEME (Enterprise)
+   Parent theme : keycloak  (login-pf / PatternFly markup)
+   Tested for   : Keycloak 21 – 26 (legacy "keycloak" login theme)
 
-/* ============================================================
-   NAUTIKA OGLASI
-   KEYCLOAK ENTERPRISE AUTHENTICATION THEME
+   Palette  : #222831 ink · #385170 primary · #e7eaf6 background
+   Fonts    : Roboto (body) · Roboto Condensed (display)
 
-   Aligned with Nautika application design system:
-
-   Background : #e7eaf6
-   Dark       : #222831
-   Primary    : #385170
-   Body       : Roboto
-   Headings   : Roboto Condensed
-
-   Pages:
-   - Login
-   - Register
-   - Forgot password
-   - Reset password
-   - Required actions
-   - Error / info
-   ============================================================ */
+   Layout   : ≥1024px  split-screen (brand panel left, form right)
+              <1024px  centered card with brand header on top
+   ===================================================================== */
 
 
-/* ============================================================
+/* ---------------------------------------------------------------------
    01. FONTS
-   ============================================================ */
+   (for GDPR / production: self-host fonts in resources/fonts instead)
+   --------------------------------------------------------------------- */
 
-@import url(
-  "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Condensed:wght@600;700&display=swap"
-);
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap");
 
 
-/* ============================================================
-   02. KEYCLOAK DESIGN TOKENS
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   02. DESIGN TOKENS
+   --------------------------------------------------------------------- */
 
 :root {
+  /* Brand */
+  --nb-ink: #222831;
+  --nb-ink-deep: #1a1f27;
+  --nb-primary: #385170;
+  --nb-primary-600: #2f4663;
+  --nb-primary-400: #587493;
+  --nb-primary-050: #eef1f8;
+  --nb-bg: #e7eaf6;
+  --nb-accent: #c8a45d;
 
-  --nautika-primary: #385170;
-  --nautika-primary-hover: #2f4663;
-  --nautika-primary-dark: #222831;
+  /* Surfaces */
+  --nb-surface: #ffffff;
+  --nb-surface-2: #f7f8fc;
+  --nb-field: #f8f9fc;
 
-  --nautika-background: #e7eaf6;
+  /* Text */
+  --nb-text: #222831;
+  --nb-text-2: #464e5b;
+  --nb-text-3: #6b7380;
+  --nb-text-4: #8a919c;
 
-  --nautika-surface: #ffffff;
-  --nautika-surface-soft: rgba(255, 255, 255, 0.72);
+  /* Borders */
+  --nb-border: #d8dde8;
+  --nb-border-soft: #eceff5;
+  --nb-border-strong: #b7c0d2;
 
-  --nautika-text: #222831;
-  --nautika-text-secondary: rgba(34, 40, 49, 0.68);
-  --nautika-text-muted: rgba(34, 40, 49, 0.48);
+  /* Status */
+  --nb-danger: #b42318;
+  --nb-danger-bg: #fef3f2;
+  --nb-danger-border: #fecdca;
+  --nb-success: #067647;
+  --nb-success-bg: #ecfdf3;
+  --nb-success-border: #abefc6;
+  --nb-warning: #93370d;
+  --nb-warning-bg: #fffaeb;
+  --nb-warning-border: #fedf89;
+  --nb-info: #1f4f86;
+  --nb-info-bg: #eff5fd;
+  --nb-info-border: #c7dbf4;
 
-  --nautika-border: rgba(56, 81, 112, 0.20);
-  --nautika-border-hover: rgba(56, 81, 112, 0.36);
+  /* Type */
+  --nb-font: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --nb-font-display: "Roboto Condensed", "Roboto", "Helvetica Neue", Arial, sans-serif;
 
-  --nautika-input-background: rgba(231, 234, 246, 0.75);
+  /* Shape & depth */
+  --nb-r-sm: 6px;
+  --nb-r-md: 10px;
+  --nb-r-lg: 16px;
+  --nb-ring: 0 0 0 4px rgba(56, 81, 112, 0.16);
+  --nb-ring-danger: 0 0 0 4px rgba(180, 35, 24, 0.12);
+  --nb-shadow-card:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 12px 32px -8px rgba(16, 24, 40, 0.12),
+    0 32px 64px -24px rgba(34, 40, 49, 0.18);
 
-  --nautika-danger: #c53030;
-  --nautika-danger-background: #fff5f5;
-
-  --nautika-success: #276749;
-  --nautika-success-background: #f0fff4;
-
-  --nautika-warning: #9a6700;
-  --nautika-warning-background: #fffaf0;
-
-  --nautika-radius-sm: 0.5rem;
-  --nautika-radius-md: 0.75rem;
-  --nautika-radius-lg: 1rem;
-
-  --nautika-shadow:
-    0 20px 45px rgba(34, 40, 49, 0.08),
-    0 4px 12px rgba(34, 40, 49, 0.04);
+  --nb-panel-w: 44vw;
+  --nb-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 
-/* ============================================================
-   03. RESET
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   03. RESET & BASE
+   --------------------------------------------------------------------- */
 
 *,
 *::before,
@@ -87,1280 +98,1252 @@ html,
 body {
   margin: 0 !important;
   padding: 0 !important;
-
-  width: 100%;
   min-height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
+html.login-pf,
+.login-pf body,
+body.login-pf {
+  font-family: var(--nb-font) !important;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--nb-text) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
-/* ============================================================
-   04. PAGE BACKGROUND
-
-   IMPORTANT:
-   This deliberately matches your application global.css.
-   ============================================================ */
-
-body.login-pf,
-.login-pf,
-.login-pf-page {
-
-  width: 100% !important;
-  min-height: 100vh !important;
-
-  margin: 0 !important;
-  padding: 0 !important;
-
-  font-family:
-    "Roboto",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif !important;
-
-  color: #222831 !important;
-
-  background:
-    radial-gradient(
-      circle at top,
-      rgba(56, 81, 112, 0.08),
-      transparent 40%
-    ),
-    #e7eaf6 !important;
-
+  background-color: var(--nb-bg) !important;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(88, 116, 147, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, rgba(56, 81, 112, 0.10), transparent 60%) !important;
   background-attachment: fixed !important;
+  background-size: auto !important;
 }
 
 
-/* ============================================================
-   05. MAIN PAGE LAYOUT
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   04. PAGE LAYOUT
+   --------------------------------------------------------------------- */
 
 .login-pf-page {
-
-  position: relative !important;
-
+  position: relative;
   display: flex !important;
-
   flex-direction: column !important;
-
   align-items: center !important;
-
   justify-content: center !important;
-
   width: 100% !important;
-
   min-height: 100vh !important;
-
-  padding:
-    2.5rem 1.25rem !important;
+  padding: 3rem 1.25rem 4rem !important;
+  background: transparent !important;
 }
 
-
-/* ============================================================
-   06. SUBTLE BACKGROUND DETAIL
-
-   Very restrained. No giant waves or illustrations.
-   ============================================================ */
-
-.login-pf-page::before {
-
-  content: "";
-
-  position: fixed;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  height: 180px;
-
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(56, 81, 112, 0.025),
-      transparent
-    );
-
-  z-index: 0;
-}
-
-
-/* ============================================================
-   07. REMOVE KEYCLOAK DEFAULT HEADER
-   ============================================================ */
-
-#kc-header,
-.login-pf-header {
-
-  display: none !important;
-}
-
-
-/* ============================================================
-   08. REMOVE BOOTSTRAP GRID EFFECTS
-   ============================================================ */
-
-.login-pf-page .container,
-.login-pf-page .row,
-.login-pf-page [class*="col-"] {
-
+/* Neutralize Bootstrap grid inside the card */
+.card-pf .row,
+.card-pf [class*="col-"] {
+  float: none !important;
   width: 100% !important;
-
-  max-width: none !important;
-
-  margin: 0 !important;
-
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
-
-  float: none !important;
 }
 
 
-/* ============================================================
-   09. MAIN AUTH CARD
+/* ---------------------------------------------------------------------
+   05. BRAND HEADER  (logo mark + NAUTIKA BALKAN)
+   Realm display name is replaced by a fixed brand lockup.
+   --------------------------------------------------------------------- */
 
-   This is the actual visual center of the page.
-   ============================================================ */
-
-.card-pf {
-
-  position: relative !important;
-
-  z-index: 1 !important;
-
-  width: 100% !important;
-
-  max-width: 480px !important;
-
-  margin: 0 auto !important;
-
+#kc-header,
+.login-pf-page .login-pf-page-header {
+  position: relative;
+  z-index: 2;
+  display: block !important;
+  margin: 0 0 1.75rem !important;
   padding: 0 !important;
-
-  overflow: hidden !important;
-
-  background:
-    rgba(255, 255, 255, 0.96) !important;
-
-  border:
-    1px solid rgba(56, 81, 112, 0.12) !important;
-
-  border-radius:
-    1rem !important;
-
-  box-shadow:
-    var(--nautika-shadow) !important;
+  text-align: center;
 }
 
+#kc-header-wrapper {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: transparent !important;
+  white-space: normal !important;
+}
 
-/* ============================================================
-   10. BRAND ACCENT
+#kc-header-wrapper > * {
+  display: none !important;
+}
 
-   Same colors as Nautika.
-   ============================================================ */
-
-.card-pf::before {
-
+/* Logo mark: anchor */
+#kc-header-wrapper::before {
   content: "";
-
-  display: block;
-
-  width: 100%;
-
-  height: 3px;
-
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   background:
-    linear-gradient(
-      90deg,
-      #222831 0%,
-      #385170 50%,
-      #587493 100%
-    );
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M12 7.5V21M8.5 11h7M4.5 13.5a7.5 7.5 0 0 0 15 0'/%3E%3Cpath d='M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15'/%3E%3C/svg%3E")
+      center / 22px no-repeat,
+    linear-gradient(145deg, var(--nb-primary) 0%, var(--nb-ink) 100%);
+  box-shadow:
+    0 6px 16px -6px rgba(34, 40, 49, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Wordmark */
+#kc-header-wrapper::after {
+  content: "NAUTIKA BALKAN";
+  font-family: var(--nb-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--nb-ink);
+}
+
+/* Tagline (visible only on desktop panel) */
+#kc-header::after {
+  content: "Plovila · Oprema · Marine servisi";
+  display: none;
 }
 
 
-/* ============================================================
-   11. CONTENT WRAPPER
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   06. CARD
+   --------------------------------------------------------------------- */
 
-#kc-content,
-#kc-content-wrapper {
-
+.card-pf,
+.login-pf-page .card-pf {
+  position: relative;
+  z-index: 2;
   width: 100% !important;
-
-  margin: 0 !important;
-
+  max-width: 452px !important;
+  margin: 0 auto !important;
   padding: 0 !important;
+  overflow: hidden;
+  background: var(--nb-surface) !important;
+  border: 1px solid rgba(34, 40, 49, 0.08) !important;
+  border-radius: var(--nb-r-lg) !important;
+  box-shadow: var(--nb-shadow-card) !important;
 }
 
-
-/* ============================================================
-   12. NAUTIKA BRAND HEADER
-
-   Uses the same typography system as the application.
-   ============================================================ */
-
-#kc-content-wrapper::before {
-
-  content: "NAUTIKA OGLASI";
-
+/* Brand accent bar */
+.card-pf::before {
+  content: "";
   display: block;
-
-  margin-top: 2rem;
-
-  margin-bottom: 0.45rem;
-
-  padding:
-    0 2.75rem;
-
-  font-family:
-    "Roboto Condensed",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif !important;
-
-  font-size:
-    1.5rem !important;
-
-  font-weight:
-    700 !important;
-
-  line-height:
-    1.15 !important;
-
-  letter-spacing:
-    0.06em;
-
-  text-align:
-    center;
-
-  color:
-    #222831 !important;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--nb-ink) 0%,
+    var(--nb-primary) 55%,
+    var(--nb-primary-400) 100%
+  );
 }
 
-
-/* ============================================================
-   13. BRAND SUBTITLE
-   ============================================================ */
-
-#kc-content-wrapper::after {
-
+/* Security footer strip */
+.card-pf::after {
   content:
-    "Plovila • Oprema • Nautika";
-
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7380' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")
+    "\00a0\00a0Sigurna prijava  ·  Nautika Balkan ID";
   display: block;
-
-  margin-bottom:
-    1.75rem;
-
-  padding:
-    0 2.75rem 1.25rem;
-
-  border-bottom:
-    1px solid rgba(56, 81, 112, 0.10);
-
-  font-family:
-    "Roboto",
-    sans-serif !important;
-
-  font-size:
-    0.7rem !important;
-
-  font-weight:
-    500 !important;
-
-  line-height:
-    1.4 !important;
-
-  letter-spacing:
-    0.12em;
-
-  text-align:
-    center;
-
-  color:
-    rgba(34, 40, 49, 0.48) !important;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: pre;
+  color: var(--nb-text-3);
+  background: var(--nb-surface-2);
+  border-top: 1px solid var(--nb-border-soft);
 }
 
 
-/* ============================================================
-   14. FORM WRAPPER
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   07. CARD HEADER & PAGE TITLE
+   --------------------------------------------------------------------- */
 
-#kc-form-wrapper,
-#kc-register-form,
-.register-pf {
-
-  width: 100% !important;
-
-  padding:
-    0 2.75rem 2.5rem !important;
+.login-pf-page .login-pf-header,
+.card-pf > header {
+  position: relative;
+  display: block !important;
+  margin: 0 !important;
+  padding: 2.25rem 2.5rem 0 !important;
+  border: 0 !important;
 }
 
-
-/* ============================================================
-   15. PAGE TITLE
-   ============================================================ */
+/* Eyebrow */
+.login-pf-page .login-pf-header::before {
+  content: "Korisnički nalog";
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--nb-font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nb-primary);
+}
 
 #kc-page-title {
-
-  margin:
-    0 0 1.5rem !important;
-
+  margin: 0 !important;
   padding: 0 !important;
-
-  font-family:
-    "Roboto Condensed",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif !important;
-
-  font-size:
-    1.45rem !important;
-
-  font-weight:
-    700 !important;
-
-  line-height:
-    1.25 !important;
-
-  letter-spacing:
-    -0.01em !important;
-
-  text-align:
-    left !important;
-
-  color:
-    #222831 !important;
+  font-family: var(--nb-font-display) !important;
+  font-size: 1.625rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.005em !important;
+  text-align: left !important;
+  color: var(--nb-ink) !important;
 }
 
-
-/* ============================================================
-   16. HIDE DEFAULT KEYCLOAK SUBTITLES
-   ============================================================ */
-
-.required-fields-message,
+/* Hide "* Required fields" subtitle */
 .login-pf-header .subtitle,
-span.subtitle {
-
+.required-fields-message {
   display: none !important;
 }
 
 
-/* ============================================================
-   17. REQUIRED FIELD MARKERS
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   08. CONTENT AREA
+   --------------------------------------------------------------------- */
 
-.required,
-label .required,
-label span.required,
-.pf-v5-c-form__label-required,
-.pf-v5-c-form__group-label
-.pf-v5-c-form__label-required {
+#kc-content {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 1.5rem 2.5rem 2.25rem !important;
+}
 
-  display: none !important;
+#kc-content-wrapper,
+#kc-form,
+#kc-form-wrapper {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 
-/* ============================================================
-   18. FORM GROUP
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   09. FORM GROUPS & LABELS
+   --------------------------------------------------------------------- */
 
-.form-group {
-
-  margin-bottom:
-    1.1rem !important;
+.card-pf .form-group {
+  margin: 0 0 1.125rem !important;
 }
 
-
-/* ============================================================
-   19. LABELS
-
-   Matches .form-label from your application.
-   ============================================================ */
-
-label,
-.pf-v5-c-form__label,
-.pf-v5-c-form__label-text {
-
+.card-pf label,
+.card-pf .control-label,
+.card-pf .pf-c-form__label,
+.card-pf .pf-c-form__label-text {
   display: block !important;
+  margin: 0 0 0.45rem !important;
+  padding: 0 !important;
+  font-family: var(--nb-font) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+  color: var(--nb-text-2) !important;
+}
 
-  margin-bottom:
-    0.5rem !important;
-
-  font-family:
-    "Roboto",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif !important;
-
-  font-size:
-    0.75rem !important;
-
-  font-weight:
-    700 !important;
-
-  line-height:
-    1.4 !important;
-
-  text-transform:
-    uppercase !important;
-
-  letter-spacing:
-    0.08em !important;
-
-  color:
-    rgba(34, 40, 49, 0.78) !important;
+/* Required asterisk inside labels — subtle, not hidden (accessibility) */
+.card-pf label .required,
+.card-pf .pf-c-form__label-required {
+  margin-left: 0.2rem;
+  color: var(--nb-danger) !important;
+  font-weight: 700;
 }
 
 
-/* ============================================================
-   20. INPUTS
+/* ---------------------------------------------------------------------
+   10. INPUTS
+   --------------------------------------------------------------------- */
 
-   EXACTLY follows your .form-control visual language.
-   ============================================================ */
-
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-input[type="tel"] {
-
-  width:
-    100% !important;
-
-  height:
-    3rem !important;
-
-  min-height:
-    3rem !important;
-
-  padding:
-    0 0.875rem !important;
-
-  font-family:
-    "Roboto",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif !important;
-
-  font-size:
-    0.875rem !important;
-
-  font-weight:
-    400 !important;
-
-  line-height:
-    normal !important;
-
-  color:
-    #222831 !important;
-
-  background:
-    rgba(231, 234, 246, 0.75) !important;
-
-  border:
-    1px solid rgba(56, 81, 112, 0.20) !important;
-
-  border-radius:
-    0.75rem !important;
-
-  outline:
-    none !important;
-
-  box-shadow:
-    0 1px 2px rgba(34, 40, 49, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
-
+.card-pf input[type="text"],
+.card-pf input[type="password"],
+.card-pf input[type="email"],
+.card-pf input[type="number"],
+.card-pf input[type="tel"],
+.card-pf input[type="url"],
+.card-pf input[type="search"],
+.card-pf select,
+.card-pf textarea,
+.card-pf .pf-c-form-control,
+.card-pf .form-control {
+  display: block;
+  width: 100% !important;
+  height: 2.875rem !important;
+  min-height: 2.875rem !important;
+  margin: 0 !important;
+  padding: 0 0.9375rem !important;
+  font-family: var(--nb-font) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: normal !important;
+  color: var(--nb-ink) !important;
+  background: var(--nb-field) !important;
+  border: 1px solid var(--nb-border) !important;
+  border-radius: var(--nb-r-md) !important;
+  outline: none !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease !important;
+    border-color 0.18s var(--nb-ease),
+    background-color 0.18s var(--nb-ease),
+    box-shadow 0.18s var(--nb-ease) !important;
 }
 
-
-/* ============================================================
-   21. INPUT HOVER
-   ============================================================ */
-
-input[type="text"]:hover,
-input[type="password"]:hover,
-input[type="email"]:hover,
-input[type="number"]:hover,
-input[type="tel"]:hover {
-
-  border-color:
-    rgba(56, 81, 112, 0.36) !important;
-
-  background:
-    rgba(231, 234, 246, 0.95) !important;
+.card-pf textarea {
+  height: auto !important;
+  min-height: 6rem !important;
+  padding: 0.75rem 0.9375rem !important;
+  line-height: 1.5 !important;
 }
 
-
-/* ============================================================
-   22. INPUT FOCUS
-
-   EXACTLY follows your global form-control focus.
-   ============================================================ */
-
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus,
-input[type="number"]:focus,
-input[type="tel"]:focus {
-
-  border-color:
-    #385170 !important;
-
+.card-pf select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.5rem !important;
   background:
-    #e7eaf6 !important;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7380' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")
+      right 0.875rem center / 14px no-repeat,
+    var(--nb-field) !important;
+}
 
+/* Hover */
+.card-pf input[type="text"]:hover,
+.card-pf input[type="password"]:hover,
+.card-pf input[type="email"]:hover,
+.card-pf input[type="number"]:hover,
+.card-pf input[type="tel"]:hover,
+.card-pf select:hover,
+.card-pf textarea:hover,
+.card-pf .pf-c-form-control:hover,
+.card-pf .form-control:hover {
+  border-color: var(--nb-border-strong) !important;
+}
+
+/* Focus */
+.card-pf input[type="text"]:focus,
+.card-pf input[type="password"]:focus,
+.card-pf input[type="email"]:focus,
+.card-pf input[type="number"]:focus,
+.card-pf input[type="tel"]:focus,
+.card-pf input[type="url"]:focus,
+.card-pf select:focus,
+.card-pf textarea:focus,
+.card-pf .pf-c-form-control:focus,
+.card-pf .form-control:focus {
+  border-color: var(--nb-primary) !important;
+  background-color: var(--nb-surface) !important;
+  box-shadow: var(--nb-ring) !important;
+}
+
+/* Placeholder */
+.card-pf input::placeholder,
+.card-pf textarea::placeholder {
+  color: var(--nb-text-4) !important;
+  opacity: 1 !important;
+}
+
+/* Disabled / readonly */
+.card-pf input:disabled,
+.card-pf input[readonly],
+.card-pf select:disabled {
+  cursor: not-allowed !important;
+  color: var(--nb-text-3) !important;
+  background: var(--nb-surface-2) !important;
+  opacity: 1 !important;
+}
+
+/* Browser autofill (removes yellow/blue background) */
+.card-pf input:-webkit-autofill,
+.card-pf input:-webkit-autofill:hover {
+  -webkit-text-fill-color: var(--nb-ink) !important;
+  caret-color: var(--nb-ink);
+  box-shadow: 0 0 0 1000px var(--nb-field) inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.card-pf input:-webkit-autofill:focus {
   box-shadow:
-    0 0 0 3px rgba(56, 81, 112, 0.14),
-    0 8px 20px rgba(34, 40, 49, 0.06) !important;
+    0 0 0 1000px var(--nb-surface) inset,
+    var(--nb-ring) !important;
+}
+
+/* Invalid */
+.card-pf input[aria-invalid="true"],
+.card-pf .pf-c-form-control[aria-invalid="true"] {
+  border-color: var(--nb-danger) !important;
+  background-color: #fffbfa !important;
+}
+
+.card-pf input[aria-invalid="true"]:focus {
+  border-color: var(--nb-danger) !important;
+  box-shadow: var(--nb-ring-danger) !important;
 }
 
 
-/* ============================================================
-   23. PLACEHOLDER
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   11. PASSWORD FIELD + SHOW/HIDE TOGGLE
+   --------------------------------------------------------------------- */
 
-input::placeholder {
-
-  color:
-    rgba(56, 81, 112, 0.48) !important;
-
-  opacity:
-    1 !important;
-}
-
-
-/* ============================================================
-   24. DISABLED INPUT
-   ============================================================ */
-
-input:disabled {
-
-  cursor:
-    not-allowed !important;
-
-  opacity:
-    0.55 !important;
-}
-
-
-/* ============================================================
-   25. PASSWORD TOGGLE
-   ============================================================ */
-
-.pf-v5-c-button.pf-m-control,
-button[aria-label*="Show password"],
-button[aria-label*="Hide password"] {
-
-  color:
-    #385170 !important;
-
-  background:
-    transparent !important;
-
-  border:
-    none !important;
-
-  box-shadow:
-    none !important;
-
-  border-radius:
-    0.5rem !important;
-}
-
-
-.pf-v5-c-button.pf-m-control:hover {
-
-  background:
-    rgba(56, 81, 112, 0.06) !important;
-}
-
-
-/* ============================================================
-   26. FORM OPTIONS
-   ============================================================ */
-
-#kc-form-options {
-
+.card-pf .pf-c-input-group,
+.card-pf .input-group {
+  position: relative !important;
   display: flex !important;
+  width: 100% !important;
+}
 
-  align-items: center !important;
+.card-pf .pf-c-input-group > input,
+.card-pf .input-group > input {
+  flex: 1 1 auto;
+  padding-right: 3.25rem !important;
+}
 
-  justify-content: space-between !important;
+.card-pf .pf-c-input-group > .pf-c-button.pf-m-control,
+.card-pf button[data-password-toggle],
+.card-pf button[aria-label*="password" i] {
+  position: absolute !important;
+  top: 50% !important;
+  right: 0.375rem !important;
+  z-index: 3;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(-50%);
+  color: var(--nb-text-3) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
 
-  margin:
-    0.25rem 0 1.25rem !important;
+.card-pf .pf-c-input-group > .pf-c-button.pf-m-control::after,
+.card-pf button[data-password-toggle]::after {
+  display: none !important;
+}
 
-  font-size:
-    0.8rem !important;
-
-  color:
-    rgba(34, 40, 49, 0.68) !important;
+.card-pf .pf-c-input-group > .pf-c-button.pf-m-control:hover,
+.card-pf button[data-password-toggle]:hover {
+  color: var(--nb-primary) !important;
+  background: var(--nb-primary-050) !important;
 }
 
 
-/* ============================================================
-   27. REMEMBER ME
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   12. FIELD ERROR MESSAGES
+   NOTE: Keycloak puts class "required" on #input-error —
+   never hide .required globally or field errors disappear.
+   --------------------------------------------------------------------- */
+
+.card-pf #input-error,
+.card-pf .form-group .kc-feedback-text,
+.card-pf .pf-c-form__helper-text.pf-m-error {
+  display: block !important;
+  margin-top: 0.45rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--nb-danger) !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   13. OPTIONS ROW (Remember me · Forgot password)
+   --------------------------------------------------------------------- */
+
+.card-pf .login-pf-settings {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem 1rem;
+  margin: -0.125rem 0 1.5rem !important;
+}
+
+#kc-form-options,
+.kc-form-options-wrapper {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.8125rem !important;
+  color: var(--nb-text-2) !important;
+}
+
+#kc-form-options .checkbox {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--nb-text-2) !important;
+}
 
 #kc-form-options label {
-
   display: inline-flex !important;
-
   align-items: center !important;
-
-  gap:
-    0.5rem !important;
-
+  gap: 0.55rem !important;
   margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--nb-text-2) !important;
+  cursor: pointer;
+}
 
-  font-size:
-    0.8rem !important;
-
-  font-weight:
-    500 !important;
-
-  text-transform:
-    none !important;
-
-  letter-spacing:
-    normal !important;
-
-  color:
-    rgba(34, 40, 49, 0.68) !important;
-
-  cursor:
-    pointer !important;
+.kc-form-options-wrapper a,
+#kc-form-options a {
+  font-size: 0.8125rem !important;
 }
 
 
-/* ============================================================
-   28. CHECKBOX
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   14. CHECKBOX & RADIO
+   --------------------------------------------------------------------- */
 
-#rememberMe {
-
-  width:
-    1rem !important;
-
-  height:
-    1rem !important;
-
-  min-height:
-    1rem !important;
-
-  margin-left: 2 !important;
-
-  accent-color:
-    #385170 !important;
-
-  cursor:
-    pointer !important;
+.card-pf input[type="checkbox"],
+.card-pf input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: static !important;
+  flex: none;
+  width: 1.125rem !important;
+  height: 1.125rem !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  background: var(--nb-surface) !important;
+  border: 1.5px solid var(--nb-border-strong) !important;
+  border-radius: 5px !important;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
+.card-pf input[type="radio"] {
+  border-radius: 50% !important;
+}
 
-/* ============================================================
-   29. PRIMARY BUTTON
+.card-pf input[type="checkbox"]:hover,
+.card-pf input[type="radio"]:hover {
+  border-color: var(--nb-primary) !important;
+}
 
-   Same visual language as Nautika buttons.
-   ============================================================ */
-
-input[type="submit"],
-#kc-login,
-#kc-register,
-button[type="submit"] {
-
-  width:
-    100% !important;
-
-  height:
-    3rem !important;
-
-  min-height:
-    3rem !important;
-
-  margin-top:
-    0.5rem !important;
-
-  padding:
-    0 1.25rem !important;
-
-  font-family:
-    "Roboto",
-    sans-serif !important;
-
-  font-size:
-    0.8rem !important;
-
-  font-weight:
-    700 !important;
-
-  line-height:
-    normal !important;
-
-  text-transform:
-    uppercase !important;
-
-  letter-spacing:
-    0.08em !important;
-
-  color:
-    #ffffff !important;
-
+.card-pf input[type="checkbox"]:checked {
   background:
-    #222831 !important;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E")
+      center / 12px no-repeat,
+    var(--nb-primary) !important;
+  border-color: var(--nb-primary) !important;
+}
 
-  border:
-    1px solid #222831 !important;
+.card-pf input[type="radio"]:checked {
+  background: var(--nb-primary) !important;
+  border-color: var(--nb-primary) !important;
+  box-shadow: inset 0 0 0 3px var(--nb-surface);
+}
 
-  border-radius:
-    0.75rem !important;
+.card-pf input[type="checkbox"]:focus-visible,
+.card-pf input[type="radio"]:focus-visible {
+  outline: none !important;
+  box-shadow: var(--nb-ring) !important;
+}
 
-  cursor:
-    pointer !important;
 
+/* ---------------------------------------------------------------------
+   15. PRIMARY BUTTON
+   --------------------------------------------------------------------- */
+
+#kc-form-buttons {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0.25rem 0 0 !important;
+  padding: 0 !important;
+}
+
+.card-pf input[type="submit"],
+.card-pf button[type="submit"],
+.card-pf .pf-c-button.pf-m-primary,
+.card-pf .btn-primary,
+#kc-login {
+  display: block !important;
+  width: 100% !important;
+  height: 2.875rem !important;
+  min-height: 2.875rem !important;
+  margin: 0 !important;
+  padding: 0 1.25rem !important;
+  font-family: var(--nb-font) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  text-shadow: none !important;
+  color: #ffffff !important;
+  background: var(--nb-ink) !important;
+  background-image: none !important;
+  border: 1px solid var(--nb-ink) !important;
+  border-radius: var(--nb-r-md) !important;
   box-shadow:
-    0 4px 12px rgba(34, 40, 49, 0.12) !important;
-
+    0 1px 2px rgba(16, 24, 40, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  cursor: pointer;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease !important;
+    background-color 0.18s var(--nb-ease),
+    border-color 0.18s var(--nb-ease),
+    box-shadow 0.18s var(--nb-ease) !important;
+}
+
+.card-pf input[type="submit"]:hover,
+.card-pf button[type="submit"]:hover,
+.card-pf .pf-c-button.pf-m-primary:hover,
+.card-pf .btn-primary:hover,
+#kc-login:hover {
+  background: var(--nb-primary) !important;
+  border-color: var(--nb-primary) !important;
+  box-shadow: 0 8px 20px -8px rgba(56, 81, 112, 0.6) !important;
+}
+
+.card-pf input[type="submit"]:active,
+.card-pf button[type="submit"]:active,
+#kc-login:active {
+  background: var(--nb-primary-600) !important;
+  border-color: var(--nb-primary-600) !important;
+  box-shadow: none !important;
+}
+
+.card-pf input[type="submit"]:focus-visible,
+.card-pf button[type="submit"]:focus-visible,
+#kc-login:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 4px rgba(56, 81, 112, 0.28) !important;
+}
+
+.card-pf input[type="submit"]:disabled,
+.card-pf button[type="submit"]:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+  box-shadow: none !important;
 }
 
 
-/* ============================================================
-   30. BUTTON HOVER
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   16. SECONDARY BUTTONS (Cancel, Back, Try another way...)
+   --------------------------------------------------------------------- */
 
-input[type="submit"]:hover,
-#kc-login:hover,
-#kc-register:hover,
-button[type="submit"]:hover {
+.card-pf input[type="submit"].pf-m-secondary,
+.card-pf button.pf-c-button.pf-m-secondary,
+.card-pf .pf-c-button.pf-m-secondary,
+.card-pf .btn-default {
+  color: var(--nb-ink) !important;
+  background: var(--nb-surface) !important;
+  border: 1px solid var(--nb-border-strong) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05) !important;
+}
 
-  background:
-    #385170 !important;
-
-  border-color:
-    #385170 !important;
-
-  box-shadow:
-    0 8px 18px rgba(34, 40, 49, 0.16) !important;
-
-  transform:
-    translateY(-1px) !important;
+.card-pf input[type="submit"].pf-m-secondary:hover,
+.card-pf button.pf-c-button.pf-m-secondary:hover,
+.card-pf .pf-c-button.pf-m-secondary:hover,
+.card-pf .btn-default:hover {
+  color: var(--nb-primary) !important;
+  background: var(--nb-surface-2) !important;
+  border-color: var(--nb-primary) !important;
+  box-shadow: none !important;
 }
 
 
-/* ============================================================
-   31. BUTTON ACTIVE
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   17. LINKS
+   --------------------------------------------------------------------- */
 
-input[type="submit"]:active,
-#kc-login:active,
-#kc-register:active,
-button[type="submit"]:active {
+.login-pf-page a {
+  color: var(--nb-primary) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
 
-  transform:
-    translateY(0) !important;
+.login-pf-page a:hover {
+  color: var(--nb-ink) !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+}
 
-  box-shadow:
-    0 3px 8px rgba(34, 40, 49, 0.10) !important;
+.login-pf-page a:focus-visible {
+  outline: none !important;
+  border-radius: 4px;
+  box-shadow: var(--nb-ring) !important;
 }
 
 
-/* ============================================================
-   32. BUTTON DISABLED
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   18. INFO / REGISTRATION FOOTER
+   --------------------------------------------------------------------- */
 
-input[type="submit"]:disabled,
-button[type="submit"]:disabled {
-
-  cursor:
-    not-allowed !important;
-
-  opacity:
-    0.55 !important;
-
-  transform:
-    none !important;
-
-  box-shadow:
-    none !important;
+#kc-info,
+.login-pf-page .login-pf-signup {
+  margin: 1.5rem 0 0 !important;
+  padding: 1.25rem 0 0 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  color: var(--nb-text-3) !important;
+  background: transparent !important;
+  border-top: 1px solid var(--nb-border-soft) !important;
 }
-
-
-/* ============================================================
-   33. LINKS
-
-   Same #385170 as application.
-   ============================================================ */
-
-a {
-
-  color:
-    #385170 !important;
-
-  font-weight:
-    500 !important;
-
-  text-decoration:
-    none !important;
-
-  transition:
-    color 0.2s ease !important;
-}
-
-
-a:hover {
-
-  color:
-    #222831 !important;
-
-  text-decoration:
-    underline !important;
-}
-
-
-/* ============================================================
-   34. REGISTRATION / BACK TO LOGIN
-   ============================================================ */
-
-#kc-registration,
-#back-to-login {
-
-  margin-top:
-    1.5rem !important;
-
-  padding-top:
-    1.25rem !important;
-
-  border-top:
-    1px solid rgba(56, 81, 112, 0.10) !important;
-
-  text-align:
-    center !important;
-
-  font-size:
-    0.8rem !important;
-
-  line-height:
-    1.5 !important;
-
-  color:
-    rgba(34, 40, 49, 0.68) !important;
-}
-
-
-#kc-registration a,
-#back-to-login a {
-
-  font-weight:
-    700 !important;
-}
-
-
-/* ============================================================
-   35. REGISTER FORM
-   ============================================================ */
-
-#kc-register-form .form-group {
-
-  margin-bottom:
-    1rem !important;
-}
-
-
-#kc-register-form .form-actions {
-
-  margin-top:
-    0.5rem !important;
-}
-
-
-/* ============================================================
-   36. ALERTS
-   ============================================================ */
-
-.alert {
-
-  margin-bottom:
-    1.25rem !important;
-
-  padding:
-    0.75rem 0.875rem !important;
-
-  border-radius:
-    0.5rem !important;
-
-  font-size:
-    0.8rem !important;
-
-  line-height:
-    1.5 !important;
-
-  border:
-    1px solid transparent !important;
-}
-
-
-/* Error */
-
-.alert-error {
-
-  color:
-    #c53030 !important;
-
-  background:
-    #fff5f5 !important;
-
-  border-color:
-    rgba(197, 48, 48, 0.15) !important;
-
-  border-left:
-    3px solid #e53e3e !important;
-}
-
-
-/* Warning */
-
-.alert-warning {
-
-  color:
-    #9a6700 !important;
-
-  background:
-    #fffaf0 !important;
-
-  border-color:
-    rgba(154, 103, 0, 0.15) !important;
-
-  border-left:
-    3px solid #d69e2e !important;
-}
-
-
-/* Success */
-
-.alert-success {
-
-  color:
-    #276749 !important;
-
-  background:
-    #f0fff4 !important;
-
-  border-color:
-    rgba(56, 161, 105, 0.15) !important;
-
-  border-left:
-    3px solid #38a169 !important;
-}
-
-
-/* Info */
-
-.alert-info {
-
-  color:
-    #2b6cb0 !important;
-
-  background:
-    #ebf8ff !important;
-
-  border-color:
-    rgba(49, 130, 206, 0.15) !important;
-
-  border-left:
-    3px solid #3182ce !important;
-}
-
-
-/* ============================================================
-   37. FIELD ERRORS
-   ============================================================ */
-
-.pf-v5-c-form__helper-text.pf-m-error,
-.pf-v5-c-form__helper-text--error,
-.kc-feedback-text {
-
-  margin-top:
-    0.4rem !important;
-
-  font-size:
-    0.75rem !important;
-
-  line-height:
-    1.4 !important;
-
-  color:
-    #c53030 !important;
-}
-
-
-/* ============================================================
-   38. INVALID INPUT
-   ============================================================ */
-
-input[aria-invalid="true"] {
-
-  border-color:
-    rgba(197, 48, 48, 0.45) !important;
-
-  background:
-    #fffafa !important;
-}
-
-
-input[aria-invalid="true"]:focus {
-
-  border-color:
-    #c53030 !important;
-
-  box-shadow:
-    0 0 0 3px rgba(197, 48, 48, 0.10) !important;
-}
-
-
-/* ============================================================
-   39. SOCIAL LOGIN
-   ============================================================ */
-
-#kc-social-providers {
-
-  margin-top:
-    1.5rem !important;
-
-  padding-top:
-    1.5rem !important;
-
-  border-top:
-    1px solid rgba(56, 81, 112, 0.10) !important;
-}
-
-
-#kc-social-providers h2 {
-
-  margin:
-    0 0 0.875rem !important;
-
-  font-family:
-    "Roboto Condensed",
-    sans-serif !important;
-
-  font-size:
-    0.95rem !important;
-
-  font-weight:
-    700 !important;
-
-  text-align:
-    center !important;
-
-  color:
-    #222831 !important;
-}
-
-
-/* ============================================================
-   40. KEYCLOAK INFO
-   ============================================================ */
-
-#kc-info {
-
-  margin-top:
-    1.25rem !important;
-
-  font-size:
-    0.8rem !important;
-
-  line-height:
-    1.6 !important;
-
-  color:
-    rgba(34, 40, 49, 0.68) !important;
-}
-
 
 #kc-info-wrapper {
+  padding: 0 !important;
+  font-size: inherit !important;
+  background: transparent !important;
+}
 
-  padding:
-    0 !important;
+#kc-registration,
+#kc-registration-container {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#kc-registration a {
+  font-weight: 700 !important;
 }
 
 
-/* ============================================================
-   41. LOCALE
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   19. REGISTER / RESET PASSWORD  (Back to login + submit)
+   --------------------------------------------------------------------- */
 
-#kc-locale,
+#kc-register-form .form-group:has(> #kc-form-buttons),
+#kc-reset-password-form .form-group:has(> #kc-form-buttons),
+.card-pf form .form-group:has(> #kc-form-options + #kc-form-buttons) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.125rem;
+  margin-top: 1.5rem !important;
+}
+
+.form-group:has(> #kc-form-buttons) > #kc-form-options {
+  order: 2;
+  text-align: center;
+}
+
+.form-group:has(> #kc-form-buttons) > #kc-form-buttons {
+  order: 1;
+  margin: 0 !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   20. ALERTS
+   --------------------------------------------------------------------- */
+
+.card-pf .alert,
+.card-pf .pf-c-alert {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin: 0 0 1.25rem !important;
+  padding: 0.75rem 0.875rem !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.5 !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--nb-r-md) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.card-pf .pf-c-alert::before {
+  display: none !important;
+}
+
+.card-pf .alert .pficon,
+.card-pf .pf-c-alert__icon {
+  position: static !important;
+  flex: none;
+  margin: 0 !important;
+  font-size: 1rem !important;
+  line-height: 1.3 !important;
+  color: inherit !important;
+}
+
+.card-pf .alert .kc-feedback-text,
+.card-pf .pf-c-alert__title {
+  margin: 0 !important;
+  font-size: inherit !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+}
+
+.card-pf .alert-error,
+.card-pf .pf-c-alert.pf-m-danger {
+  color: var(--nb-danger) !important;
+  background: var(--nb-danger-bg) !important;
+  border-color: var(--nb-danger-border) !important;
+}
+
+.card-pf .alert-warning,
+.card-pf .pf-c-alert.pf-m-warning {
+  color: var(--nb-warning) !important;
+  background: var(--nb-warning-bg) !important;
+  border-color: var(--nb-warning-border) !important;
+}
+
+.card-pf .alert-success,
+.card-pf .pf-c-alert.pf-m-success {
+  color: var(--nb-success) !important;
+  background: var(--nb-success-bg) !important;
+  border-color: var(--nb-success-border) !important;
+}
+
+.card-pf .alert-info,
+.card-pf .pf-c-alert.pf-m-info {
+  color: var(--nb-info) !important;
+  background: var(--nb-info-bg) !important;
+  border-color: var(--nb-info-border) !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   21. SOCIAL LOGIN (Google, Microsoft, ...)
+   --------------------------------------------------------------------- */
+
+#kc-social-providers {
+  margin: 1.5rem 0 0 !important;
+  padding: 0 !important;
+}
+
+#kc-social-providers hr {
+  display: none !important;
+}
+
+#kc-social-providers h2,
+#kc-social-providers h4 {
+  display: flex !important;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0 0 1rem !important;
+  font-family: var(--nb-font) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--nb-text-4) !important;
+}
+
+#kc-social-providers h2::before,
+#kc-social-providers h2::after,
+#kc-social-providers h4::before,
+#kc-social-providers h4::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nb-border-soft);
+}
+
+#kc-social-providers ul {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.625rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+#kc-social-providers li {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#kc-social-providers a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100% !important;
+  height: 2.75rem !important;
+  padding: 0 1rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--nb-ink) !important;
+  background: var(--nb-surface) !important;
+  border: 1px solid var(--nb-border) !important;
+  border-radius: var(--nb-r-md) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+  text-decoration: none !important;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+#kc-social-providers a::after {
+  display: none !important;
+}
+
+#kc-social-providers a:hover {
+  color: var(--nb-ink) !important;
+  background: var(--nb-surface-2) !important;
+  border-color: var(--nb-primary) !important;
+  text-decoration: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   22. LANGUAGE SWITCHER
+   --------------------------------------------------------------------- */
+
+#kc-locale {
+  position: absolute !important;
+  top: 1.75rem;
+  right: 2rem;
+  z-index: 5;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+#kc-locale-wrapper,
 #kc-locale-dropdown {
+  position: relative;
+  display: inline-block;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 
-  margin-top:
-    1.25rem !important;
+#kc-current-locale-link,
+#kc-locale-dropdown > button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.875rem;
+  padding: 0 0.75rem !important;
+  font-family: var(--nb-font) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: var(--nb-text-2) !important;
+  background: var(--nb-surface) !important;
+  border: 1px solid var(--nb-border) !important;
+  border-radius: 999px !important;
+  cursor: pointer;
+  text-decoration: none !important;
+}
 
-  font-size:
-    0.75rem !important;
+#kc-current-locale-link:hover,
+#kc-locale-dropdown > button:hover {
+  color: var(--nb-primary) !important;
+  border-color: var(--nb-primary) !important;
+}
+
+/* hover bridge so menu doesn't close */
+#kc-locale-dropdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
+}
+
+#kc-locale ul {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  left: auto !important;
+  display: none;
+  min-width: 11rem;
+  margin: 0 !important;
+  padding: 0.375rem !important;
+  list-style: none !important;
+  background: var(--nb-surface) !important;
+  border: 1px solid var(--nb-border) !important;
+  border-radius: var(--nb-r-md) !important;
+  box-shadow: 0 16px 32px -12px rgba(16, 24, 40, 0.25) !important;
+}
+
+#kc-locale-dropdown:hover ul,
+#kc-locale-dropdown:focus-within ul {
+  display: block;
+}
+
+#kc-locale ul li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#kc-locale ul li a {
+  display: block !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 400 !important;
+  color: var(--nb-ink) !important;
+  border-radius: var(--nb-r-sm);
+}
+
+#kc-locale ul li a:hover {
+  background: var(--nb-primary-050) !important;
+  text-decoration: none !important;
 }
 
 
-/* ============================================================
-   42. ACCESSIBILITY
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   23. REQUIRED ACTIONS / INFO / OTP PAGES
+   --------------------------------------------------------------------- */
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
+.card-pf .instruction,
+#kc-info-message p {
+  margin: 0 0 1rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+  color: var(--nb-text-2) !important;
+}
 
-  outline:
-    3px solid rgba(56, 81, 112, 0.18) !important;
+#kc-totp-settings {
+  margin: 0 0 1.25rem !important;
+  padding-left: 1.25rem !important;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--nb-text-2);
+}
 
-  outline-offset:
-    2px !important;
+#kc-totp-settings li {
+  margin-bottom: 0.5rem;
+}
+
+#kc-totp-secret-qr-code {
+  display: block;
+  max-width: 180px;
+  margin: 0.75rem 0;
+  padding: 0.5rem;
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-radius: var(--nb-r-md);
+}
+
+#kc-totp-secret-key {
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  background: var(--nb-surface-2);
+  border: 1px dashed var(--nb-border-strong);
+  border-radius: var(--nb-r-sm);
 }
 
 
-/* ============================================================
-   43. MOBILE
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   24. DESKTOP — SPLIT-SCREEN BRAND PANEL
+   --------------------------------------------------------------------- */
 
-@media (max-width: 540px) {
+@media (min-width: 1024px) {
 
   .login-pf-page {
-
-    justify-content:
-      flex-start !important;
-
-    padding:
-      1.25rem 0.875rem !important;
-
-    overflow-y:
-      auto !important;
+    padding: 3rem 3rem 3rem calc(var(--nb-panel-w) + 3rem) !important;
   }
 
-
-  .card-pf {
-
-    max-width:
-      100% !important;
-
-    border-radius:
-      0.875rem !important;
+  /* Dark nautical panel */
+  .login-pf-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: var(--nb-panel-w);
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800' fill='none' stroke='white' stroke-opacity='0.07'%3E%3Ccircle cx='400' cy='400' r='80'/%3E%3Ccircle cx='400' cy='400' r='160'/%3E%3Ccircle cx='400' cy='400' r='240'/%3E%3Ccircle cx='400' cy='400' r='320'/%3E%3Ccircle cx='400' cy='400' r='399'/%3E%3Cpath d='M400 0V800M0 400H800M117 117L683 683M683 117L117 683' stroke-dasharray='3 9'/%3E%3Cpath d='M400 290L412 388L510 400L412 412L400 510L388 412L290 400L388 388Z' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E")
+        right -220px bottom -260px / 760px auto no-repeat,
+      radial-gradient(800px 520px at 0% 0%, rgba(88, 116, 147, 0.35), transparent 60%),
+      linear-gradient(160deg, var(--nb-ink-deep) 0%, var(--nb-ink) 40%, #2d4260 100%);
   }
 
-
-  #kc-content-wrapper::before {
-
-    margin-top:
-      1.5rem !important;
-
-    padding:
-      0 1.375rem !important;
-
-    font-size:
-      1.35rem !important;
+  /* Panel headline */
+  .login-pf-page::after {
+    content: "Jedinstvena platforma za plovila, opremu i nautičke usluge na Balkanu.";
+    position: fixed;
+    left: 4rem;
+    bottom: 4.5rem;
+    z-index: 2;
+    width: calc(var(--nb-panel-w) - 8rem);
+    max-width: 30rem;
+    padding-top: 1.5rem;
+    font-family: var(--nb-font-display);
+    font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: #ffffff;
+    background:
+      linear-gradient(var(--nb-accent), var(--nb-accent))
+      left top / 48px 2px no-repeat;
+    pointer-events: none;
   }
 
-
-  #kc-content-wrapper::after {
-
-    margin-bottom:
-      1.5rem !important;
-
-    padding:
-      0 1.375rem 1.1rem !important;
-
-    font-size:
-      0.62rem !important;
+  /* Logo moves into the panel */
+  #kc-header,
+  .login-pf-page .login-pf-page-header {
+    position: fixed !important;
+    top: 3.5rem;
+    left: 4rem;
+    margin: 0 !important;
+    text-align: left;
   }
 
-
-  #kc-form-wrapper,
-  #kc-register-form,
-  .register-pf {
-
-    padding:
-      0 1.375rem 1.75rem !important;
+  #kc-header-wrapper::before {
+    background-color: rgba(255, 255, 255, 0.06);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M12 7.5V21M8.5 11h7M4.5 13.5a7.5 7.5 0 0 0 15 0'/%3E%3Cpath d='M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15'/%3E%3C/svg%3E");
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: none;
   }
 
+  #kc-header-wrapper::after {
+    color: #ffffff;
+  }
 
-  #kc-page-title {
+  #kc-header::after {
+    display: block;
+    margin-top: 0.875rem;
+    padding-left: 52px;
+    font-family: var(--nb-font);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
 
-    margin-bottom:
-      1.35rem !important;
+  .card-pf,
+  .login-pf-page .card-pf {
+    max-width: 440px !important;
+  }
+}
 
-    font-size:
-      1.3rem !important;
+@media (min-width: 1440px) {
+  :root {
+    --nb-panel-w: 46vw;
   }
 }
 
 
-/* ============================================================
-   44. VERY SMALL MOBILE
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   25. MOBILE
+   --------------------------------------------------------------------- */
+
+@media (max-width: 560px) {
+
+  .login-pf-page {
+    justify-content: flex-start !important;
+    padding: 1.5rem 0.875rem 2rem !important;
+  }
+
+  #kc-header,
+  .login-pf-page .login-pf-page-header {
+    margin-bottom: 1.25rem !important;
+  }
+
+  #kc-header-wrapper::before {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-size: 19px, auto;
+  }
+
+  #kc-header-wrapper::after {
+    font-size: 1.0625rem;
+  }
+
+  .card-pf,
+  .login-pf-page .card-pf {
+    border-radius: 14px !important;
+  }
+
+  .login-pf-page .login-pf-header,
+  .card-pf > header {
+    padding: 1.75rem 1.375rem 0 !important;
+  }
+
+  #kc-content {
+    padding: 1.25rem 1.375rem 1.75rem !important;
+  }
+
+  #kc-page-title {
+    font-size: 1.375rem !important;
+  }
+
+  #kc-locale {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+
+  /* 16px prevents iOS zoom on focus */
+  .card-pf input[type="text"],
+  .card-pf input[type="password"],
+  .card-pf input[type="email"],
+  .card-pf input[type="tel"],
+  .card-pf select,
+  .card-pf .pf-c-form-control {
+    font-size: 1rem !important;
+  }
+}
 
 @media (max-width: 360px) {
 
   .login-pf-page {
-
-    padding:
-      0.75rem 0.5rem !important;
+    padding: 1rem 0.5rem 1.5rem !important;
   }
 
-
-  #kc-form-wrapper,
-  #kc-register-form,
-  .register-pf {
-
-    padding:
-      0 1rem 1.5rem !important;
+  .login-pf-page .login-pf-header,
+  .card-pf > header {
+    padding: 1.5rem 1rem 0 !important;
   }
 
-
-  #kc-content-wrapper::before {
-
-    font-size:
-      1.2rem !important;
+  #kc-content {
+    padding: 1rem 1rem 1.5rem !important;
   }
-
 
   #kc-page-title {
-
-    font-size:
-      1.2rem !important;
+    font-size: 1.25rem !important;
   }
 }
 
 
-/* ============================================================
-   45. REDUCED MOTION
-   ============================================================ */
+/* ---------------------------------------------------------------------
+   26. ACCESSIBILITY
+   --------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
 
-    scroll-behavior:
-      auto !important;
+@media (forced-colors: active) {
+  .card-pf {
+    border: 1px solid CanvasText !important;
+  }
 
-    transition:
-      none !important;
-
-    animation:
-      none !important;
+  .card-pf input[type="submit"],
+  #kc-login {
+    border: 1px solid ButtonText !important;
   }
 }
