@@ -24,7 +24,7 @@ services:
       KC_HTTP_ENABLED: "true"
     ports:
       - "8080:8080"
-    volumes: #custom login tema 
+    volumes: # custom login tema
       - ./plovila-service/src/main/resources/keycloack-setup/my-theme:/opt/keycloak/themes/my-theme
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -56,27 +56,25 @@ services:
       - "8081:8081"
     volumes:
       # Eksterni config (@PropertySource ${user.home}/.plovila)
-      # WINDOWS_PUTANJA : PUTANJA_U_KONTEJNERU : ro (samo čitanje)
-      # user.home u kontejneru = /home/nautika_admin
-      - "C:/Users/krsma/.plovila:/home/nautika_admin/.plovila:ro"
+      - "${PLOVILA_CONFIG_PATH}:/home/nautika_admin/.plovila:ro"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
-  # ================= PGADMIN =================
-  pgadmin:
-    image: dpage/pgadmin4:9.19
-    container_name: pgadmin
+  # ================= FRONTEND =================
+  frontend:
+    build:
+      context: ${FRONTEND_PATH:-../balkan-nautika-frontend}
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_KEYCLOAK_URL: http://localhost:8080
+        VITE_KEYCLOAK_REALM: nautika-oglasi
+        VITE_KEYCLOAK_CLIENT_ID: nautika-app
+    image: balkan-nautika/frontend:local
+    container_name: nautika-frontend
     restart: unless-stopped
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    depends_on:
+      - plovila-service
+      - keycloak
     ports:
-      - "5050:80"
-    volumes:
-      # Čuva podešavanja i sačuvane servere i posle brisanja kontejnera
-      - pgadmin-data:/var/lib/pgadmin
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
-volumes:
-  pgadmin-data:
+      - "3000:80"
