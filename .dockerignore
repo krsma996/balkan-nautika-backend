@@ -1,0 +1,30 @@
+# Git i IDE
+.git
+.gitignore
+**/.idea/
+**/.vscode/
+**/.settings/
+**/*.iml
+.classpath
+.project
+
+# Tajne
+.env
+.env.*
+
+# Backup baza
+backup/
+*.dump
+
+# Keycloak i Postgres (ne pripadaju backend image-u)
+keycloak/
+postgres/
+
+# Build izlaz i logovi
+**/target/
+*.log
+logs/
+
+# Docker / compose fajlovi
+docker-compose*.yml
+Dockerfile

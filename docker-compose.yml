@@ -2,16 +2,45 @@ name: balkan-nautika
 
 services:
 
+  # ================= POSTGRES =================
+  postgres:
+    image: postgres:18
+    container_name: nautika-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Koristi ih init skripta za kreiranje baza
+      KC_DB_NAME: ${KC_DB_NAME}
+      KC_DB_USERNAME: ${KC_DB_USERNAME}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   # ================= KEYCLOAK =================
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2
     container_name: keycloak
-    command: ["start-dev"]
+    command: ["start-dev", "--import-realm"]
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
       # Baza
       KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://host.docker.internal:5432/keycloak
+      KC_DB_URL: jdbc:postgresql://postgres:5432/${KC_DB_NAME}
       KC_DB_USERNAME: ${KC_DB_USERNAME}
       KC_DB_PASSWORD: ${KC_DB_PASSWORD}
 
@@ -22,12 +51,22 @@ services:
       # HTTP / hostname
       KC_HOSTNAME_STRICT: "false"
       KC_HTTP_ENABLED: "true"
+
+      # Health endpoint (port 9000, samo unutar docker mreže)
+      KC_HEALTH_ENABLED: "true"
     ports:
       - "8080:8080"
-    volumes: # custom login tema
-      - ./plovila-service/src/main/resources/keycloack-setup/my-theme:/opt/keycloak/themes/my-theme
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    volumes:
+      # Custom login tema
+      - ./keycloak/themes/my-theme:/opt/keycloak/themes/my-theme
+      # Realm koji se učitava pri prvom startu
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
 
   # ================= BACKEND =================
   plovila-service:
@@ -38,10 +77,13 @@ services:
     container_name: plovila-service
     restart: unless-stopped
     depends_on:
-      - keycloak
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
     environment:
-      # Baza na Windows hostu
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/nautika_db
+      # Baza u kontejneru
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME}
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
 
@@ -57,8 +99,6 @@ services:
     volumes:
       # Eksterni config (@PropertySource ${user.home}/.plovila)
       - "${PLOVILA_CONFIG_PATH}:/home/nautika_admin/.plovila:ro"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
 
   # ================= FRONTEND =================
   frontend:
@@ -78,3 +118,6 @@ services:
       - keycloak
     ports:
       - "3000:80"
+
+volumes:
+  pgdata:

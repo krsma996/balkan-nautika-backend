@@ -49,3 +49,7 @@ logs/
 !.mvn/wrapper
 
 external-resources/db-scripts/installation/mssql_batch/work/*
+
+### Backup baza ###
+backup/
+*.dump
