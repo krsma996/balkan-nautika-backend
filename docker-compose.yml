@@ -74,7 +74,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: balkan-nautika/plovila-service:local
-    container_name: plovila-service
+    container_name: nautika-backend
     restart: unless-stopped
     depends_on:
       postgres:
