@@ -105,19 +105,20 @@ services:
     build:
       context: ${FRONTEND_PATH:-../balkan-nautika-frontend}
       dockerfile: Dockerfile
-      args:
-        VITE_API_BASE_URL: /api
-        VITE_KEYCLOAK_URL: http://localhost:8080
-        VITE_KEYCLOAK_REALM: nautika-oglasi
-        VITE_KEYCLOAK_CLIENT_ID: nautika-app
     image: balkan-nautika/frontend:local
     container_name: nautika-frontend
     restart: unless-stopped
     depends_on:
       - plovila-service
       - keycloak
+    environment:
+      # Runtime config -> generiše /config.js pri startu kontejnera
+      KEYCLOAK_URL: http://localhost:8080
+      KEYCLOAK_REALM: nautika-oglasi
+      KEYCLOAK_CLIENT_ID: nautika-app
     ports:
       - "3000:80"
 
+# ================= VOLUMES =================
 volumes:
   pgdata:
