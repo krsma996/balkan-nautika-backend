@@ -21,10 +21,10 @@ public class RestError {
 	
 	
 	public void addError(RestSubErrors error) {
-	    if(this.errors == null) {
-	    	errors = new ArrayList<RestSubErrors>();
-	    } 
-	    this.addError(error);
+	    if (this.errors == null) {
+	        this.errors = new ArrayList<RestSubErrors>();
+	    }
+	    this.errors.add(error);
 	}
 	
 	
