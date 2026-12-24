@@ -19,5 +19,11 @@ import com.balkan.nautical.systems.model.UserAccount;
 public interface UserDao  extends JpaRepository<UserAccount, Long>,UserDaoCustom {
 	
 	Optional<UserAccount> findByKeycloakId(String keycloakId);
+	
+	UserAccount findByFirstName(String firstName);
+	
+	UserAccount findByEmailAddress(String emailAddress);
+	
+	
 
 }

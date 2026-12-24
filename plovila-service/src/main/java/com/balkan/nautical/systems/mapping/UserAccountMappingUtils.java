@@ -50,6 +50,7 @@ public class UserAccountMappingUtils {
     
     public static UserAccountRecordDTO toUserAccountRecordDTO(UserAccount account) {
         return new UserAccountRecordDTO(
+        		account.getKeycloakId(),
                 account.getUsername(),
                 account.getEmailAddress(),
                 account.isEmailVerified(),
@@ -66,4 +67,21 @@ public class UserAccountMappingUtils {
                 toRoleTypes(account)
         );
     }
+    
+
+    public static void applyKeycloakIdentity(UserAccount account, KeycloakIdentity identity) {
+    	account.setUsername(identity.username());
+    	account.setEmailAddress(identity.email());
+    	account.setEmailVerified(identity.emailVerified());
+    	account.setFirstName(identity.firstName());
+    	account.setLastName(identity.lastName());
+    	
+    	Instant lastLogin = account.getLastLoginAt();
+
+    	if (lastLogin == null || identity.authTime().isAfter(lastLogin)) {
+    		account.setLastLoginAt(identity.authTime());
+    	}
+    }
+    
+    
 }
