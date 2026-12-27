@@ -1,8 +1,0 @@
-**/target/
-**/.idea/
-**/*.iml
-**/.vscode/
-**/.git/
-.env
-*.log
-my-theme/
